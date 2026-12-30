@@ -89,7 +89,7 @@ Cada uma das cinco garantias é imposta em código e no banco de dados — nenhu
    ```
    Variáveis do `.env`:
    - `GOOGLE_API_KEY`: chave de API do Google AI Studio (obrigatória).
-   - `GEMINI_MODEL`: modelo Gemini utilizado pelos agentes (padrão: `gemini-2.5-flash`).
+   - `GEMINI_MODEL`: modelo Gemini utilizado pelos agentes (padrão: `gemini-3.5-flash-lite`).
 
 ### Restaurar os dados iniciais
 Restaura `storage/condominio.db` exatamente ao estado dos arquivos em `dados/` e limpa as sessões anteriores em `storage/sessoes.db` (nenhum arquivo em `dados/` é modificado):

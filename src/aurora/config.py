@@ -42,7 +42,7 @@ def get_settings() -> Settings:
     storage_dir = Path(os.getenv("AURORA_STORAGE_DIR", str(project_root / "storage"))).resolve()
     condominio_db_path = storage_dir / "condominio.db"
     sessoes_db_path = storage_dir / "sessoes.db"
-    gemini_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    gemini_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 
     return Settings(
         project_root=project_root,
