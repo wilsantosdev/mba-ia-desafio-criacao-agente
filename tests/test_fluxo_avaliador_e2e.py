@@ -65,7 +65,7 @@ async def test_fluxo_avaliador_completo_com_gemini_real() -> None:
     base = "http://127.0.0.1:8000"
 
     try:
-        async with httpx.AsyncClient(base_url=base, timeout=60.0) as client:
+        async with httpx.AsyncClient(base_url=base, timeout=120.0) as client:
             # Passo 1
             assert (await client.get("/apartamentos/101/reservas")).json() == [
                 {"codigo": "RSV-1377", "area": "quadra", "data": "2030-03-09"}
@@ -226,7 +226,7 @@ async def test_fluxo_avaliador_completo_com_gemini_real() -> None:
     # Passo 13: reiniciar API sem restaurar
     proc = _start_api()
     try:
-        async with httpx.AsyncClient(base_url=base, timeout=60.0) as client:
+        async with httpx.AsyncClient(base_url=base, timeout=120.0) as client:
             assert len((await client.get(f"/sessoes/{s1}/eventos")).json()) == qtd12
             r13 = await client.post(
                 f"/sessoes/{s1}/mensagens",

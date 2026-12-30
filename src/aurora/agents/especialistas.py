@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from google.adk.agents import LlmAgent
+from google.adk.models.base_llm import BaseLlm
 
 from aurora.tools.regulamento import (
     buscar_no_regulamento,
@@ -22,7 +23,7 @@ from aurora.tools.visitantes import (
 )
 
 
-def build_agente_reservas(model: str) -> LlmAgent:
+def build_agente_reservas(model: str | BaseLlm) -> LlmAgent:
     return LlmAgent(
         name="agente_reservas",
         model=model,
@@ -53,7 +54,7 @@ def build_agente_reservas(model: str) -> LlmAgent:
     )
 
 
-def build_agente_visitantes(model: str) -> LlmAgent:
+def build_agente_visitantes(model: str | BaseLlm) -> LlmAgent:
     return LlmAgent(
         name="agente_visitantes",
         model=model,
@@ -80,7 +81,7 @@ def build_agente_visitantes(model: str) -> LlmAgent:
     )
 
 
-def build_agente_regulamento(model: str) -> LlmAgent:
+def build_agente_regulamento(model: str | BaseLlm) -> LlmAgent:
     return LlmAgent(
         name="agente_regulamento",
         model=model,
